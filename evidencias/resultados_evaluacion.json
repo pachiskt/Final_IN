@@ -1,0 +1,201 @@
+{
+  "escenas_train": 3,
+  "escenas_test": 2,
+  "distribucion_recortes": {
+    "train": {
+      "escritorio": 6,
+      "laptop": 6,
+      "proyector": 6,
+      "silla": 6
+    },
+    "test": {
+      "escritorio": 4,
+      "laptop": 4,
+      "proyector": 4,
+      "silla": 4
+    }
+  },
+  "accuracy": 1.0,
+  "clases": [
+    "escritorio",
+    "laptop",
+    "proyector",
+    "silla"
+  ],
+  "matriz_confusion": [
+    [
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "inventario_por_escena": {
+    "escena_04": {
+      "silla": 2,
+      "proyector": 2,
+      "laptop": 2,
+      "escritorio": 2
+    },
+    "escena_05": {
+      "silla": 2,
+      "laptop": 2,
+      "escritorio": 2,
+      "proyector": 2
+    }
+  },
+  "inventario_total": {
+    "silla": 4,
+    "proyector": 4,
+    "laptop": 4,
+    "escritorio": 4
+  },
+  "predicciones": [
+    {
+      "escena": "escena_04",
+      "fila": 0,
+      "columna": 0,
+      "real": "silla",
+      "predicha": "silla",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 0,
+      "columna": 1,
+      "real": "proyector",
+      "predicha": "proyector",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 0,
+      "columna": 2,
+      "real": "laptop",
+      "predicha": "laptop",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 0,
+      "columna": 3,
+      "real": "proyector",
+      "predicha": "proyector",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 1,
+      "columna": 0,
+      "real": "laptop",
+      "predicha": "laptop",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 1,
+      "columna": 1,
+      "real": "escritorio",
+      "predicha": "escritorio",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 1,
+      "columna": 2,
+      "real": "escritorio",
+      "predicha": "escritorio",
+      "correcto": true
+    },
+    {
+      "escena": "escena_04",
+      "fila": 1,
+      "columna": 3,
+      "real": "silla",
+      "predicha": "silla",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 0,
+      "columna": 0,
+      "real": "silla",
+      "predicha": "silla",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 0,
+      "columna": 1,
+      "real": "laptop",
+      "predicha": "laptop",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 0,
+      "columna": 2,
+      "real": "escritorio",
+      "predicha": "escritorio",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 0,
+      "columna": 3,
+      "real": "laptop",
+      "predicha": "laptop",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 1,
+      "columna": 0,
+      "real": "proyector",
+      "predicha": "proyector",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 1,
+      "columna": 1,
+      "real": "proyector",
+      "predicha": "proyector",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 1,
+      "columna": 2,
+      "real": "escritorio",
+      "predicha": "escritorio",
+      "correcto": true
+    },
+    {
+      "escena": "escena_05",
+      "fila": 1,
+      "columna": 3,
+      "real": "silla",
+      "predicha": "silla",
+      "correcto": true
+    }
+  ]
+}

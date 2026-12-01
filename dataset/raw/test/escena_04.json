@@ -1,0 +1,48 @@
+{
+  "escena": "escena_04",
+  "particion": "test",
+  "filas": 2,
+  "columnas": 4,
+  "celdas": [
+    {
+      "fila": 0,
+      "columna": 0,
+      "clase": "silla"
+    },
+    {
+      "fila": 0,
+      "columna": 1,
+      "clase": "proyector"
+    },
+    {
+      "fila": 0,
+      "columna": 2,
+      "clase": "laptop"
+    },
+    {
+      "fila": 0,
+      "columna": 3,
+      "clase": "proyector"
+    },
+    {
+      "fila": 1,
+      "columna": 0,
+      "clase": "laptop"
+    },
+    {
+      "fila": 1,
+      "columna": 1,
+      "clase": "escritorio"
+    },
+    {
+      "fila": 1,
+      "columna": 2,
+      "clase": "escritorio"
+    },
+    {
+      "fila": 1,
+      "columna": 3,
+      "clase": "silla"
+    }
+  ]
+}

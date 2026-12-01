@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe de Evaluación – Inventariado Universitario</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 28px 18px; background: #f3f5f8; color: #1e293b; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #0f766e; text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: 28px; color: #0f172a; }
+    .sub { margin: 0 0 22px; color: #475569; font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; }
+    .kpi .lbl { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+    .kpi .val { font-size: 30px; font-weight: 700; color: #0f172a; }
+    .kpi .det { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 18px; color: #0f172a; }
+    .card p.desc { margin: 0 0 14px; font-size: 13px; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+    th { background: #f8fafc; color: #334155; font-weight: 600; }
+    td:first-child, th.row-head { text-align: left; }
+    td.diag { background: #bbf7d0; color: #14532d; font-weight: 700; }
+    td.err { background: #fecaca; color: #7f1d1d; font-weight: 700; }
+    td.zero { color: #94a3b8; }
+    td.total-col { background: #f8fafc; font-weight: 700; }
+    tr.fila-total td { background: #f1f5f9; border-top: 2px solid #cbd5e1; }
+    .ok-msg { color: #15803d; font-weight: 600; margin: 4px 0 0; }
+    .grid-escenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+    .escena-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #f8fafc; }
+    .escena-card h4 { margin: 0 0 8px; font-size: 14px; color: #0f172a; }
+    .escena-card img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #cbd5e1; display: block; }
+    .nota { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">Inventariado Universitario · Visión por Computadora</div>
+    <h1>Evaluación del modelo HOG + SVM</h1>
+    <p class="sub">Comparación de las predicciones sobre 2 fotografías nuevas de prueba (16 posiciones) frente a los JSON de referencia.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="lbl">Accuracy</div>
+        <div class="val">100.0%</div>
+        <div class="det">16 de 16 posiciones correctas</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">F1 macro</div>
+        <div class="val">100.0%</div>
+        <div class="det">Promedio entre las 4 clases</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Errores</div>
+        <div class="val">0</div>
+        <div class="det">Posiciones mal clasificadas</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Escenas evaluadas</div>
+        <div class="val">2</div>
+        <div class="det">Entrenado con 3 escenas (24 recortes)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Distribución del dataset y rendimiento por categoría</h2>
+      <p class="desc">Métricas calculadas sobre los recortes de prueba extraídos con OpenCV tras corregir la perspectiva.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Train</th>
+            <th>Test (Real)</th>
+            <th>Predichas</th>
+            <th>Precisión</th>
+            <th>Recall</th>
+            <th>F1</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>Escritorio</strong></td>
+          <td>6</td>
+          <td>4</td>
+          <td>4</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+        </tr>
+        <tr>
+          <td><strong>Laptop</strong></td>
+          <td>6</td>
+          <td>4</td>
+          <td>4</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+        </tr>
+        <tr>
+          <td><strong>Proyector</strong></td>
+          <td>6</td>
+          <td>4</td>
+          <td>4</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+        </tr>
+        <tr>
+          <td><strong>Silla</strong></td>
+          <td>6</td>
+          <td>4</td>
+          <td>4</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+          <td>100.0%</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Matriz de confusión</h2>
+      <p class="desc">Filas = clase real; columnas = clase predicha. La diagonal verde muestra los aciertos.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Real ↓ / Predicha →</th>
+            <th>Escritorio</th><th>Laptop</th><th>Proyector</th><th>Silla</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th class="row-head">Escritorio</th>
+          <td class="diag">4</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td>
+          <td class="total-col">4</td>
+        </tr>
+        <tr>
+          <th class="row-head">Laptop</th>
+          <td class="zero">0</td><td class="diag">4</td><td class="zero">0</td><td class="zero">0</td>
+          <td class="total-col">4</td>
+        </tr>
+        <tr>
+          <th class="row-head">Proyector</th>
+          <td class="zero">0</td><td class="zero">0</td><td class="diag">4</td><td class="zero">0</td>
+          <td class="total-col">4</td>
+        </tr>
+        <tr>
+          <th class="row-head">Silla</th>
+          <td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="diag">4</td>
+          <td class="total-col">4</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Inventario detectado por escena de prueba</h2>
+      <p class="desc">Conteo de activos identificados automáticamente por el clasificador en cada fotografía.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Escena</th>
+            <th>Escritorio</th><th>Laptop</th><th>Proyector</th><th>Silla</th>
+            <th>Total activos</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>escena_04</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td>8</td></tr><tr><td><strong>escena_05</strong></td><td>2</td><td>2</td><td>2</td><td>2</td><td>8</td></tr><tr class="fila-total"><td><strong>TOTAL</strong></td><td><strong>4</strong></td><td><strong>4</strong></td><td><strong>4</strong></td><td><strong>4</strong></td><td><strong>16</strong></td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Errores del modelo</h2>
+      <p class="ok-msg">No se registraron errores en las posiciones evaluadas.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Escenas de prueba rectificadas y anotadas</h2>
+      <p class="desc">Cada celda muestra la clase predicha por HOG + SVM (verde = acierto, rojo = error).</p>
+      <div class="grid-escenas">
+        <div class="escena-card">
+          <h4>escena_04</h4>
+          <img src="escenas_anotadas/escena_04_anotada.png" alt="Escena anotada escena_04">
+        </div>
+        <div class="escena-card">
+          <h4>escena_05</h4>
+          <img src="escenas_anotadas/escena_05_anotada.png" alt="Escena anotada escena_05">
+        </div></div>
+    </div>
+
+    <div class="nota">
+      <strong>Interpretación y alcance:</strong> El modelo clasificó correctamente 16 de 16 posiciones (100.0% de accuracy) sobre 2 fotografías tomadas con celular. Al tratarse de un prototipo con un dataset pequeño (24 recortes de entrenamiento provenientes de 3 escenas) e ilustraciones controladas en cuadrícula 2×4, los resultados demuestran la viabilidad técnica del flujo OpenCV + HOG + SVM, pero no garantizan el mismo rendimiento frente a fotografías de aulas reales con oclusiones, perspectiva libre o iluminación extrema.
+    </div>
+  </div>
+</body>
+</html>
