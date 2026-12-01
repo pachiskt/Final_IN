@@ -2,9 +2,9 @@
 
 # Integrantes
 
-Tejada Taco Francys Raúl
-Cordova Alvarez Gonzalo Sebastian
-Levita Zea Albert 
+- Tejada Taco Francys Raúl
+- Cordova Alvarez Gonzalo Sebastian
+- Levita Zea Albert 
 
 
 ## 1. Problema y propósito
